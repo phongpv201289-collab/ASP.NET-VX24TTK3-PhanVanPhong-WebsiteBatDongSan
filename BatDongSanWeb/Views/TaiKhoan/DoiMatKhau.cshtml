@@ -1,0 +1,6 @@
+@model DoiMatKhauVM
+@{ ViewData["Title"] = "Đổi mật khẩu"; }
+<section class="container page-space"><div class="panel account-panel">
+<span class="eyebrow">TÀI KHOẢN</span><h1>Đổi mật khẩu</h1><p class="muted">Xác nhận mật khẩu hiện tại trước khi thay đổi.</p>
+<form asp-action="DoiMatKhau" method="post" novalidate><div class="form-field"><label asp-for="MatKhauCu"></label><input asp-for="MatKhauCu" class="form-control" autocomplete="current-password"><span asp-validation-for="MatKhauCu"></span></div><div class="form-field"><label asp-for="MatKhauMoi"></label><input asp-for="MatKhauMoi" class="form-control" autocomplete="new-password"><span asp-validation-for="MatKhauMoi"></span></div><div class="form-field"><label asp-for="NhapLaiMatKhau"></label><input asp-for="NhapLaiMatKhau" class="form-control" autocomplete="new-password"><span asp-validation-for="NhapLaiMatKhau"></span></div><button class="btn btn-primary w-100">Đổi mật khẩu</button></form><div class="account-links"><a asp-action="HoSo">← Quay lại hồ sơ</a></div>
+</div></section>

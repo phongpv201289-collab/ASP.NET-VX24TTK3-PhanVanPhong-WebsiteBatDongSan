@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@ViewData["Title"] · Findhouses</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="~/css/site.css" asp-append-version="true">
+</head>
+<body>
+<partial name="_ThongBao" />
+<header class="site-header">
+<nav class="navbar navbar-expand-lg container" aria-label="Điều hướng chính">
+<a class="navbar-brand" asp-controller="Home" asp-action="Index"><img src="~/images/logo.svg" width="144" alt="Findhouses"></a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#primary" aria-controls="primary" aria-expanded="false" aria-label="Mở menu"><span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse" id="primary">
+<div class="navbar-nav mx-lg-auto">
+<a class="nav-link" asp-controller="Home" asp-action="Index">Trang chủ</a>
+<a class="nav-link" asp-controller="BatDongSan" asp-action="Index">Tìm bất động sản</a>
+@if (User.Identity?.IsAuthenticated == true) {
+<a class="nav-link" asp-controller="YeuThich" asp-action="Index">Yêu thích</a>
+@if (User.IsInRole("Admin")) { <a class="nav-link" asp-controller="AdminDashboard" asp-action="Index">Quản trị</a> }
+}
+</div>
+<div class="navbar-nav align-items-lg-center gap-2">
+@if (User.Identity?.IsAuthenticated == true) {
+<div class="dropdown">
+<button class="btn btn-light dropdown-toggle" data-bs-toggle="dropdown" type="button">@User.Identity.Name</button>
+<div class="dropdown-menu dropdown-menu-end">
+<a class="dropdown-item" asp-controller="TaiKhoan" asp-action="HoSo">Hồ sơ cá nhân</a>
+<a class="dropdown-item" asp-controller="BatDongSan" asp-action="TinCuaToi">Tin của tôi</a>
+<a class="dropdown-item" asp-controller="LienHe" asp-action="NhanDuoc">Liên hệ nhận được</a>
+<form asp-controller="TaiKhoan" asp-action="DangXuat" method="post"><button class="dropdown-item">Đăng xuất</button></form>
+</div>
+</div>
+<a class="btn btn-primary" asp-controller="BatDongSan" asp-action="DangTin">＋ Đăng tin</a>
+} else {
+<a class="nav-link" asp-controller="TaiKhoan" asp-action="DangNhap">Đăng nhập</a>
+<a class="btn btn-primary" asp-controller="TaiKhoan" asp-action="DangKy">Đăng ký</a>
+}
+</div></div></nav>
+</header>
+<main class="site-main">@RenderBody()</main>
+<footer class="site-footer"><div class="container d-flex flex-wrap align-items-center justify-content-between gap-3"><span class="footer-brand">Findhouses <small>· Bất động sản Việt Nam</small></span><a asp-controller="BatDongSan" asp-action="Index">Khám phá tin đăng →</a></div></footer>
+<form id="csrf" hidden>@Html.AntiForgeryToken()</form>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/js/thongbao.js" asp-append-version="true"></script>
+<script src="~/js/site.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts", required:false)
+</body></html>

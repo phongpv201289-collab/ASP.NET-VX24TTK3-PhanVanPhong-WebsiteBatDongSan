@@ -1,0 +1,123 @@
+@model DashboardVM
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Tổng quan";
+    (string Label, int Value, string Icon, string Controller)[] stats =
+    [
+        ("Tổng số tin", Model.TongTin, "home", "AdminQuanLyTin"),
+        ("Tin chờ duyệt", Model.ChoDuyet, "check", "AdminDuyetTin"),
+        ("Người dùng", Model.NguoiDung, "users", "AdminNguoiDung"),
+        ("Liên hệ mới", Model.LienHeMoi, "mail", "AdminLienHe")
+    ];
+}
+<div class="section-heading">
+    <div>
+        <h1>Tổng quan</h1>
+        <p>Theo dõi tin đăng, hàng chờ duyệt và liên hệ mới.</p>
+    </div>
+</div>
+
+<div class="admin-stats">
+    @foreach (var stat in stats)
+    {
+        <a class="panel stat-card" asp-controller="@stat.Controller" asp-action="Index">
+            <span class="stat-icon"><partial name="_Icon" model="stat.Icon" /></span>
+            <div><span class="muted">@stat.Label</span><strong>@stat.Value</strong></div>
+        </a>
+    }
+</div>
+
+<div class="dashboard-inboxes">
+    <section class="panel dashboard-panel" aria-labelledby="dashboard-pending">
+        <header class="dashboard-panel-header">
+            <h2 id="dashboard-pending">Tin cần duyệt</h2>
+            <a class="btn btn-outline-primary btn-sm" asp-controller="AdminDuyetTin" asp-action="Index">Mở hàng chờ</a>
+        </header>
+        @if (Model.TinChoDuyet.Count == 0)
+        {
+            <p class="empty dashboard-empty">Không có tin đang chờ duyệt.</p>
+        }
+        else
+        {
+            <ul class="dashboard-list">
+                @foreach (var tin in Model.TinChoDuyet)
+                {
+                    <li>
+                        <div class="dashboard-row">
+                            <a class="table-title" asp-controller="BatDongSan" asp-action="ChiTiet" asp-route-id="@tin.Id">@tin.TieuDe</a>
+                            <time datetime="@tin.NgayDang.ToString("yyyy-MM-dd")">@tin.NgayDang.ToString("dd/MM/yyyy")</time>
+                        </div>
+                        <p class="dashboard-meta">@tin.NguoiDang · @tin.Loai</p>
+                    </li>
+                }
+            </ul>
+        }
+    </section>
+
+    <section class="panel dashboard-panel" aria-labelledby="dashboard-contacts">
+        <header class="dashboard-panel-header">
+            <h2 id="dashboard-contacts">Liên hệ chưa xử lý</h2>
+            <a class="btn btn-outline-primary btn-sm" asp-controller="AdminLienHe" asp-action="Index">Xem liên hệ</a>
+        </header>
+        @if (Model.LienHeChuaXuLy.Count == 0)
+        {
+            <p class="empty dashboard-empty">Không có liên hệ chưa xử lý.</p>
+        }
+        else
+        {
+            <ul class="dashboard-list">
+                @foreach (var lienHe in Model.LienHeChuaXuLy)
+                {
+                    <li>
+                        <div class="dashboard-row">
+                            <strong>@lienHe.NguoiGui</strong>
+                            <time datetime="@lienHe.NgayGui.ToString("yyyy-MM-dd")">@lienHe.NgayGui.ToString("dd/MM/yyyy")</time>
+                        </div>
+                        <p class="dashboard-meta">@lienHe.TieuDeTin</p>
+                        <p class="dashboard-message">@lienHe.NoiDung</p>
+                    </li>
+                }
+            </ul>
+        }
+    </section>
+</div>
+
+<section class="panel table-panel dashboard-recent" aria-labelledby="dashboard-listings">
+    <header class="dashboard-panel-header">
+        <h2 id="dashboard-listings">Tin đăng gần đây</h2>
+        <a class="btn btn-outline-primary btn-sm" asp-controller="AdminQuanLyTin" asp-action="Index">Xem tất cả tin</a>
+    </header>
+    @if (Model.TinGanDay.Count == 0)
+    {
+        <p class="empty dashboard-empty">Chưa có tin bất động sản.</p>
+    }
+    else
+    {
+        <div class="table-responsive" role="region" aria-labelledby="dashboard-listings" tabindex="0">
+            <table class="table app-table align-middle">
+                <thead>
+                    <tr>
+                        <th scope="col">Tin đăng</th>
+                        <th scope="col">Người đăng</th>
+                        <th scope="col">Ngày đăng</th>
+                        <th scope="col">Trạng thái</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var tin in Model.TinGanDay)
+                    {
+                        <tr>
+                            <td>
+                                <a class="table-title" asp-controller="BatDongSan" asp-action="ChiTiet" asp-route-id="@tin.Id">@tin.TieuDe</a>
+                                <div class="dashboard-meta">@tin.Loai</div>
+                            </td>
+                            <td>@tin.NguoiDang</td>
+                            <td><time datetime="@tin.NgayDang.ToString("yyyy-MM-dd")">@tin.NgayDang.ToString("dd/MM/yyyy")</time></td>
+                            <td><partial name="_Status" model="tin.TrangThai" /></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

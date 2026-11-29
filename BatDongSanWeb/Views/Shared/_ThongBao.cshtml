@@ -1,0 +1,3 @@
+@if (TempData["TB_NoiDung"] is string message) {
+<div id="thongBao" class="alert alert-@(TempData["TB_Loai"] ?? "info") thong-bao-noi" role="status">@message</div>
+}

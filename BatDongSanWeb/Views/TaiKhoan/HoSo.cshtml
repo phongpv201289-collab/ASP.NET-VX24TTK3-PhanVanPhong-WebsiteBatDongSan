@@ -1,0 +1,6 @@
+@model HoSoVM
+@{ ViewData["Title"] = "Hồ sơ cá nhân"; }
+<section class="container page-space"><div class="panel account-panel">
+<span class="eyebrow">TÀI KHOẢN</span><h1>Hồ sơ cá nhân</h1><p class="muted">Cập nhật thông tin liên hệ của bạn.</p>
+<form asp-action="HoSo" method="post" novalidate><div class="form-field"><label for="profile-email">Email</label><input id="profile-email" class="form-control" value="@Model.Email" readonly></div><div class="form-field"><label asp-for="HoTen"></label><input asp-for="HoTen" class="form-control" autocomplete="name"><span asp-validation-for="HoTen"></span></div><div class="form-field"><label asp-for="SoDienThoai"></label><input asp-for="SoDienThoai" class="form-control" inputmode="tel" autocomplete="tel"><span asp-validation-for="SoDienThoai"></span></div><div class="form-field"><label asp-for="DiaChi"></label><input asp-for="DiaChi" class="form-control" autocomplete="street-address"><span asp-validation-for="DiaChi"></span></div><button class="btn btn-primary w-100">Lưu thay đổi</button></form><div class="account-links"><a asp-action="DoiMatKhau">Đổi mật khẩu</a></div>
+</div></section>

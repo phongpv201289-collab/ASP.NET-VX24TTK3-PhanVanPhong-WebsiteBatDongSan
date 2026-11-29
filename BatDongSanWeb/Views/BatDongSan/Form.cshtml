@@ -1,0 +1,26 @@
+@model BatDongSanFormVM
+@{ var edit = Model.Id > 0; ViewData["Title"] = edit ? "Sửa tin đăng" : "Đăng tin bất động sản"; }
+<section class="container page-space form-page">
+<a asp-action="TinCuaToi" class="back-link">← Tin của tôi</a><h1>@ViewData["Title"]</h1><p class="muted">Tin sẽ được kiểm duyệt trước khi xuất hiện công khai.</p>
+<form class="panel mt-4" asp-action="@(edit ? "Sua" : "DangTin")" asp-route-id="@(edit ? Model.Id : (int?)null)" method="post" enctype="multipart/form-data" novalidate>
+<h2>Thông tin cơ bản</h2>
+<div class="form-field"><label asp-for="TieuDe"></label><input asp-for="TieuDe" class="form-control" ><span asp-validation-for="TieuDe"></span></div>
+<div class="form-grid"><div class="form-field"><label asp-for="LoaiGiaoDich"></label><select asp-for="LoaiGiaoDich" class="form-select"><option value="Ban">Bán</option><option value="ChoThue">Cho thuê</option></select><span asp-validation-for="LoaiGiaoDich"></span></div>
+<div class="form-field"><label asp-for="LoaiId"></label><select asp-for="LoaiId" class="form-select"><option value="">Chọn loại</option>@foreach(var l in Model.CacLoai){<option value="@l.Id">@l.TenLoai</option>}</select><span asp-validation-for="LoaiId"></span></div>
+<div class="form-field"><label asp-for="Gia"></label><input asp-for="Gia" class="form-control" type="number" min="1" step="1"><span asp-validation-for="Gia"></span></div><div class="form-field"><label asp-for="DienTich"></label><input asp-for="DienTich" class="form-control" type="number" min="0" step="any"><span asp-validation-for="DienTich"></span></div>
+<div class="form-field"><label asp-for="TinhThanh"></label><input asp-for="TinhThanh" class="form-control" ><span asp-validation-for="TinhThanh"></span></div><div class="form-field"><label asp-for="QuanHuyen"></label><input asp-for="QuanHuyen" class="form-control" ><span asp-validation-for="QuanHuyen"></span></div>
+</div>
+<div class="form-field"><label asp-for="DiaChi"></label><input asp-for="DiaChi" class="form-control" ><span asp-validation-for="DiaChi"></span></div>
+<div class="form-grid"><div class="form-field"><label asp-for="SoPhongNgu"></label><input asp-for="SoPhongNgu" class="form-control" type="number" min="0"><span asp-validation-for="SoPhongNgu"></span></div><div class="form-field"><label asp-for="SoPhongTam"></label><input asp-for="SoPhongTam" class="form-control" type="number" min="0"><span asp-validation-for="SoPhongTam"></span></div><div class="form-field"><label asp-for="HuongNha"></label><input asp-for="HuongNha" class="form-control" ><span asp-validation-for="HuongNha"></span></div><div class="form-field"><label asp-for="PhapLy"></label><input asp-for="PhapLy" class="form-control" ><span asp-validation-for="PhapLy"></span></div></div>
+<div class="form-field"><label asp-for="MoTa"></label><textarea asp-for="MoTa" class="form-control" rows="5"></textarea><span asp-validation-for="MoTa"></span></div>
+<hr><h2>Hình ảnh bất động sản</h2>
+<p class="muted">Từ 1 đến 8 ảnh JPG, PNG hoặc WEBP; tối đa 5 MB mỗi ảnh.</p>
+@if(Model.AnhHienCo.Count > 0) {
+<div class="upload-grid">
+@foreach(var a in Model.AnhHienCo) {
+<div class="upload-preview"><img src="@a.DuongDan" alt="Ảnh hiện có"><div><label class="check-line"><input type="radio" name="AnhChinhId" value="@a.Id" checked="@(Model.AnhChinhId==a.Id)"> Ảnh chính</label><label class="check-line"><input type="checkbox" name="XoaAnhIds" value="@a.Id" checked="@(Model.XoaAnhIds.Contains(a.Id))"> Xóa ảnh</label></div></div>
+}
+</div>}
+<div class="form-field"><label for="AnhMoi">@(edit ? "Thêm ảnh" : "Chọn ảnh")</label><input asp-for="AnhMoi" type="file" multiple accept=".jpg,.jpeg,.png,.webp" class="form-control"><span asp-validation-for="AnhMoi"></span></div>
+<div class="d-flex flex-wrap gap-2"><button class="btn btn-primary">@(edit ? "Lưu và gửi duyệt lại" : "Gửi tin để duyệt")</button><a class="btn btn-outline-secondary" asp-action="TinCuaToi">Hủy</a></div>
+</form></section>

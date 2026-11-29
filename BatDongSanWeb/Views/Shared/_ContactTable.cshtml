@@ -1,0 +1,13 @@
+@model List<LienHe>
+@{ var admin = ViewContext.RouteData.Values["controller"]?.ToString() == "AdminLienHe"; }
+@if(Model.Count==0){<div class="empty">Chưa có liên hệ.</div>} else {
+<div class="panel table-panel"><div class="table-responsive"><table class="table app-table align-middle"><thead><tr><th scope="col">Người gửi</th><th scope="col">Tin và lời nhắn</th><th scope="col">Ngày gửi</th><th scope="col">Trạng thái</th><th scope="col">Thao tác</th></tr></thead><tbody>
+@foreach(var item in Model){
+<tr><td><strong>@item.HoTen</strong><div><a href="tel:@item.SoDienThoai">@item.SoDienThoai</a></div>@if(admin){<div class="muted">@(item.NguoiGuiId.HasValue?"Thành viên":"Khách")</div>}</td>
+<td><a class="table-title" asp-controller="BatDongSan" asp-action="ChiTiet" asp-route-id="@item.BatDongSanId">@item.BatDongSan.TieuDe</a><div class="preserve-lines contact-text">@item.NoiDung</div></td>
+<td>@item.NgayGui.ToString("dd/MM/yyyy")</td><td><span class="status-pill @(item.DaXuLy?"good":"waiting")">@(item.DaXuLy?"Đã xử lý":"Mới")</span></td><td>
+@if(admin){<form asp-controller="AdminLienHe" asp-action="Xoa" asp-route-id="@item.Id" method="post" data-confirm="Bạn muốn xóa liên hệ này?"><button class="btn btn-outline-danger btn-sm">Xóa</button></form>}
+else if(!item.DaXuLy){<form asp-controller="LienHe" asp-action="DaXuLy" asp-route-id="@item.Id" method="post"><button class="btn btn-outline-primary btn-sm">Đã xử lý</button></form>} else {<span>—</span>}
+</td></tr>
+}</tbody></table></div></div>}
+@if(admin){ <partial name="_Confirm" /> }

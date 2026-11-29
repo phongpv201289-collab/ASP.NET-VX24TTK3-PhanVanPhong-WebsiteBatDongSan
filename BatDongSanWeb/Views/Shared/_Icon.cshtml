@@ -1,0 +1,14 @@
+@model string
+<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+@switch (Model) {
+case "grid": <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/> break;
+case "check": <path d="M5 12l4 4L19 6M4 4h16v16H4z"/> break;
+case "tag": <path d="M3 4h9l9 9-8 8-10-10zM7 8h.01"/> break;
+case "users": <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-4M16 3a4 4 0 0 1 0 8"/><circle cx="9" cy="7" r="4"/> break;
+case "mail": <path d="M3 5h18v14H3zM3 6l9 7 9-7"/> break;
+case "pin": <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/> break;
+case "heart": <path d="M20.8 8.6c0 4.1-8.8 9.8-8.8 9.8s-8.8-5.7-8.8-9.8a4.6 4.6 0 0 1 8.8-1.9 4.6 4.6 0 0 1 8.8 1.9z"/> break;
+case "search": <circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/> break;
+default: <path d="m3 11 9-8 9 8M5 10v11h14V10M10 21v-6h4v6"/> break;
+}
+</svg>

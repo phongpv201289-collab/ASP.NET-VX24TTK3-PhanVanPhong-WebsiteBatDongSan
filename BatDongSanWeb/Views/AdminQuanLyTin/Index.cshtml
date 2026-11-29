@@ -1,0 +1,13 @@
+@model List<BatDongSan>
+@{ Layout="_AdminLayout"; ViewData["Title"]="Quản lý tin"; string? status=ViewBag.TrangThai; }
+<div class="section-heading"><div><span class="eyebrow">TIN ĐĂNG</span><h1>Quản lý tin</h1><p>Xem và quản lý tất cả tin bất động sản.</p></div></div>
+<form class="panel admin-filter" asp-action="Index" method="get"><div><label for="trangThai">Trạng thái</label><select class="form-select" id="trangThai" name="trangThai"><option value="">Tất cả</option>
+@foreach(var s in new[]{NghiepVu.ChoDuyet,NghiepVu.DaDuyet,NghiepVu.TuChoi}){<option value="@s" selected="@(status == s)">@NghiepVu.TenTrangThai(s)</option>}
+</select></div><button class="btn btn-primary">Lọc tin</button><a class="btn btn-outline-secondary" asp-action="Index">Bỏ lọc</a></form>
+@if(Model.Count==0){<div class="empty mt-3">Không có tin phù hợp.</div>} else {
+<div class="panel table-panel mt-3"><div class="table-responsive"><table class="table app-table align-middle"><thead><tr><th scope="col">Tin đăng</th><th scope="col">Người đăng</th><th scope="col">Ngày đăng</th><th scope="col">Trạng thái</th><th scope="col">Thao tác</th></tr></thead><tbody>
+@foreach(var t in Model){
+<tr><td><a class="table-title" asp-controller="BatDongSan" asp-action="ChiTiet" asp-route-id="@t.Id">@t.TieuDe</a><div class="muted">@t.Loai.TenLoai</div></td><td>@t.NguoiDung.HoTen</td><td>@t.NgayDang.ToString("dd/MM/yyyy")</td><td><partial name="_Status" model="t.TrangThai" /></td>
+<td><form asp-action="Xoa" asp-route-id="@t.Id" method="post" data-confirm="Xóa tin này cùng ảnh, yêu thích và liên hệ liên quan?"><button class="btn btn-outline-danger btn-sm">Xóa</button></form></td></tr>}
+</tbody></table></div></div>}
+<partial name="_Confirm" />

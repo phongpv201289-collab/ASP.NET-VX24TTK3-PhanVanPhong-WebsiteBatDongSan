@@ -1,0 +1,36 @@
+@model ChiTietVM
+@{ var t = Model.Tin; ViewData["Title"] = t.TieuDe; var photos = t.Anhs.OrderByDescending(a => a.LaAnhChinh).ThenBy(a => a.Id).ToList(); }
+<section class="container page-space">
+<a class="back-link" asp-controller="BatDongSan" asp-action="Index">← Danh sách bất động sản</a>
+<div class="detail-heading">
+<div><span class="eyebrow">@t.Loai.TenLoai · @(t.LoaiGiaoDich == "Ban" ? "Bán" : "Cho thuê")</span><h1>@t.TieuDe</h1><div class="property-address"><partial name="_Icon" model="@("pin")" /> @t.DiaChi, @t.QuanHuyen, @t.TinhThanh</div></div>
+<div class="detail-price">@t.Gia.ToString("N0", CultureInfo.GetCultureInfo("vi-VN")) ₫
+@if (t.TrangThai == NghiepVu.DaDuyet) {
+<button class="btn btn-outline-primary favorite @(Model.DaThich ? "is-liked" : "")" type="button" data-favorite="@t.Id" data-url="@Url.Action("Toggle","YeuThich")" data-login="@Url.Action("DangNhap","TaiKhoan",new { returnUrl=Url.Action("ChiTiet","BatDongSan",new {id=t.Id}) })" aria-label="Yêu thích" aria-pressed="@(Model.DaThich ? "true" : "false")"><partial name="_Icon" model="@("heart")" /></button>
+}
+</div></div>
+@if(t.TrangThai != NghiepVu.DaDuyet){<div class="alert alert-warning">Trạng thái: @NghiepVu.TenTrangThai(t.TrangThai) @t.LyDoTuChoi</div>}
+<div class="detail-grid">
+<div>
+<div id="propertyPhotos" class="carousel slide detail-carousel">
+<div class="carousel-inner">
+@if (photos.Count == 0) { <div class="carousel-item active"><img src="~/images/property-1.jpg" alt="Ảnh minh họa"></div> }
+@for(var i=0;i<photos.Count;i++){<div class="carousel-item @(i==0?"active":"")"><img src="@photos[i].DuongDan" alt="Ảnh bất động sản @(i+1)"></div>}
+</div>
+@if(photos.Count > 1){<button class="carousel-control-prev" type="button" data-bs-target="#propertyPhotos" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span><span class="visually-hidden">Ảnh trước</span></button><button class="carousel-control-next" type="button" data-bs-target="#propertyPhotos" data-bs-slide="next"><span class="carousel-control-next-icon"></span><span class="visually-hidden">Ảnh sau</span></button>}
+</div>
+<div class="panel mt-4"><h2>Thông tin bất động sản</h2>
+<dl class="facts"><div><dt>Diện tích</dt><dd>@t.DienTich.ToString("0.##", CultureInfo.GetCultureInfo("vi-VN")) m²</dd></div><div><dt>Phòng ngủ</dt><dd>@(t.SoPhongNgu?.ToString() ?? "—")</dd></div><div><dt>Phòng tắm</dt><dd>@(t.SoPhongTam?.ToString() ?? "—")</dd></div><div><dt>Hướng nhà</dt><dd>@(t.HuongNha ?? "—")</dd></div><div><dt>Pháp lý</dt><dd>@(t.PhapLy ?? "—")</dd></div><div><dt>Ngày đăng</dt><dd>@t.NgayDang.ToString("dd/MM/yyyy")</dd></div><div><dt>Lượt xem</dt><dd>@t.LuotXem</dd></div></dl>
+<h2 class="mt-3">Mô tả chi tiết</h2><p class="preserve-lines mb-0">@t.MoTa</p></div></div>
+<aside class="panel align-self-start"><span class="eyebrow">NGƯỜI ĐĂNG</span><h2>@t.NguoiDung.HoTen</h2>
+@if(t.NguoiDung.VaiTro != "Admin") { <p><a href="tel:@t.NguoiDung.SoDienThoai">@t.NguoiDung.SoDienThoai</a></p> }
+@if(t.TrangThai == NghiepVu.DaDuyet){
+<hr><h2>Gửi liên hệ</h2>
+<form asp-controller="LienHe" asp-action="Gui" method="post" novalidate>
+<input type="hidden" asp-for="LienHe.BatDongSanId">
+<div class="mb-3"><label asp-for="LienHe.HoTen"></label><input asp-for="LienHe.HoTen" class="form-control"><span asp-validation-for="LienHe.HoTen"></span></div>
+<div class="mb-3"><label asp-for="LienHe.SoDienThoai"></label><input asp-for="LienHe.SoDienThoai" class="form-control" inputmode="tel"><span asp-validation-for="LienHe.SoDienThoai"></span></div>
+<div class="mb-3"><label asp-for="LienHe.NoiDung"></label><textarea asp-for="LienHe.NoiDung" class="form-control" rows="4"></textarea><span asp-validation-for="LienHe.NoiDung"></span></div>
+<button class="btn btn-primary w-100">Gửi lời nhắn</button>
+</form>}</aside>
+</div></section>

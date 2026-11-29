@@ -1,0 +1,6 @@
+@model DangNhapVM
+@{ ViewData["Title"] = "Đăng nhập"; }
+<section class="container page-space"><div class="panel account-panel">
+<span class="eyebrow">TÀI KHOẢN</span><h1>Đăng nhập</h1><p class="muted">Truy cập tài khoản Findhouses của bạn.</p>
+<form asp-action="DangNhap" method="post" novalidate><input asp-for="ReturnUrl" type="hidden"><div class="form-field"><label asp-for="Email"></label><input asp-for="Email" class="form-control" type="email" autocomplete="username"><span asp-validation-for="Email"></span></div><div class="form-field"><label asp-for="MatKhau"></label><input asp-for="MatKhau" class="form-control" autocomplete="current-password"><span asp-validation-for="MatKhau"></span></div><button class="btn btn-primary w-100">Đăng nhập</button></form><div class="account-links justify-content-between"><a asp-action="QuenMatKhau">Quên mật khẩu?</a><a asp-action="DangKy">Tạo tài khoản</a></div>
+</div></section>

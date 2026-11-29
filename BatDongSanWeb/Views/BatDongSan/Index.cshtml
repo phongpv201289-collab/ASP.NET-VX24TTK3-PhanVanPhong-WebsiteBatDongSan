@@ -1,0 +1,28 @@
+@model TimKiemVM
+@{ ViewData["Title"] = "Tìm bất động sản"; }
+<div class="page-banner"><div class="container"><span class="eyebrow">DANH SÁCH TIN</span><h1>Tìm bất động sản</h1><p>Lọc theo nhu cầu để tìm bất động sản phù hợp.</p></div></div>
+<div class="container page-space">
+<form class="panel filter-panel" asp-action="Index" method="get" novalidate>
+<div class="filter-grid">
+<div><label for="TuKhoa">Từ khóa</label><input asp-for="TuKhoa" class="form-control" placeholder="Tiêu đề hoặc địa chỉ"></div>
+<div><label for="LoaiGiaoDich">Giao dịch</label><select asp-for="LoaiGiaoDich" class="form-select"><option value="">Tất cả</option><option value="Ban">Bán</option><option value="ChoThue">Cho thuê</option></select></div>
+<div><label for="LoaiId">Loại bất động sản</label><select asp-for="LoaiId" class="form-select"><option value="">Tất cả</option>@foreach(var l in Model.CacLoai){<option value="@l.Id">@l.TenLoai</option>}</select><span asp-validation-for="LoaiId"></span></div>
+<div><label for="TinhThanh">Tỉnh / thành phố</label><select asp-for="TinhThanh" class="form-select"><option value="">Tất cả</option>@foreach(var item in Model.CacTinh){<option value="@item">@item</option>}</select></div>
+<div><label for="GiaTu">Giá từ (VNĐ)</label><input asp-for="GiaTu" type="number" min="0" class="form-control"><span asp-validation-for="GiaTu"></span></div>
+<div><label for="GiaDen">Giá đến (VNĐ)</label><input asp-for="GiaDen" type="number" min="0" class="form-control"><span asp-validation-for="GiaDen"></span></div>
+<div><label for="DienTichTu">Diện tích từ (m²)</label><input asp-for="DienTichTu" type="number" min="0" step="any" class="form-control"><span asp-validation-for="DienTichTu"></span></div>
+<div><label for="DienTichDen">Diện tích đến (m²)</label><input asp-for="DienTichDen" type="number" min="0" step="any" class="form-control"><span asp-validation-for="DienTichDen"></span></div>
+<div><label for="SoPhongNgu">Phòng ngủ tối thiểu</label><input asp-for="SoPhongNgu" type="number" min="0" class="form-control"><span asp-validation-for="SoPhongNgu"></span></div>
+<div><label for="SapXep">Sắp xếp</label><select asp-for="SapXep" class="form-select"><option value="">Mới nhất</option><option value="gia-tang">Giá tăng dần</option><option value="gia-giam">Giá giảm dần</option></select></div>
+<div class="filter-actions"><button class="btn btn-primary">Tìm kiếm</button><a class="btn btn-outline-secondary" asp-action="Index">Bỏ lọc</a></div>
+</div></form>
+<div class="section-heading mt-4"><div><h2>Kết quả tìm kiếm</h2><p>@Model.Tong tin phù hợp</p></div></div>
+<div class="property-grid">@foreach(var tin in Model.Tin){<partial name="_PropertyCard" model="tin" />}</div>
+@if(Model.Tin.Count == 0){<div class="empty">Không có tin phù hợp với bộ lọc.</div>}
+@if (Model.TongTrang > 1) {
+<nav class="mt-4" aria-label="Phân trang"><ul class="pagination flex-wrap">
+@for (int p = Math.Max(1, Model.Trang-2); p <= Math.Min(Model.TongTrang, Model.Trang+2); p++) {
+<li class="page-item @(p == Model.Trang ? "active" : "")"><a class="page-link" aria-current="@(p == Model.Trang ? "page" : null)" asp-action="Index" asp-route-trang="@p" asp-route-TuKhoa="@Model.TuKhoa" asp-route-LoaiGiaoDich="@Model.LoaiGiaoDich" asp-route-LoaiId="@Model.LoaiId" asp-route-TinhThanh="@Model.TinhThanh" asp-route-GiaTu="@Model.GiaTu" asp-route-GiaDen="@Model.GiaDen" asp-route-DienTichTu="@Model.DienTichTu" asp-route-DienTichDen="@Model.DienTichDen" asp-route-SoPhongNgu="@Model.SoPhongNgu" asp-route-SapXep="@Model.SapXep">@p</a></li>
+}
+</ul></nav>}
+</div>

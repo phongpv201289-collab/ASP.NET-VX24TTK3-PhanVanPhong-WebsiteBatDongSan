@@ -1,0 +1,23 @@
+@model TrangChuVM
+@{ ViewData["Title"] = "Trang chủ"; }
+<section class="hero">
+<div class="container hero-content">
+<div class="hero-kicker"><span></span> NỀN TẢNG TÌM KIẾM BẤT ĐỘNG SẢN</div>
+<h1>Tìm không gian sống<br>phù hợp với bạn<span>.</span></h1>
+<p>Khám phá bất động sản đang bán và cho thuê, từ căn hộ đến nhà phố và đất nền.</p>
+<form class="quick-search" asp-controller="BatDongSan" asp-action="Index" method="get">
+<div><label for="fast-key">Từ khóa</label><input class="form-control" id="fast-key" name="TuKhoa" placeholder="Tiêu đề hoặc địa chỉ"></div>
+<div><label for="fast-deal">Giao dịch</label><select class="form-select" id="fast-deal" name="LoaiGiaoDich"><option value="">Tất cả giao dịch</option><option value="Ban">Mua bán</option><option value="ChoThue">Cho thuê</option></select></div>
+<div><label for="fast-type">Loại bất động sản</label><select class="form-select" id="fast-type" name="LoaiId"><option value="">Tất cả loại</option>@foreach (var l in Model.CacLoai) { <option value="@l.Id">@l.TenLoai</option> }</select></div>
+<button class="btn btn-primary"><partial name="_Icon" model="@("search")" /> Tìm kiếm</button>
+</form></div></section>
+<section class="container section-space">
+<div class="section-heading"><div><span class="eyebrow">KHÁM PHÁ</span><h2>Tin mới nhất</h2><p>Các bất động sản vừa được đăng và kiểm duyệt.</p></div><a class="btn btn-outline-primary" asp-controller="BatDongSan" asp-action="Index">Xem tất cả tin →</a></div>
+<div class="property-grid">@foreach (var tin in Model.TinMoi) { <partial name="_PropertyCard" model="tin" /> }</div>
+@if(Model.TinMoi.Count == 0){<div class="empty">Chưa có tin đã duyệt.</div>}
+</section>
+<section class="section-space section-tint"><div class="container">
+<div class="section-heading"><div><span class="eyebrow">ĐƯỢC QUAN TÂM</span><h2>Tin nổi bật</h2><p>Những tin có nhiều lượt xem nhất.</p></div></div>
+<div class="property-grid">@foreach (var tin in Model.TinHot) { <partial name="_PropertyCard" model="tin" /> }</div>
+@if(Model.TinHot.Count == 0){<div class="empty">Chưa có tin nổi bật.</div>}
+</div></section>

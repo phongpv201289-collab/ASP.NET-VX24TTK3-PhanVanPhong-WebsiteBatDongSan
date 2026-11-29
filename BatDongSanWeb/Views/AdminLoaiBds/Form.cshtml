@@ -1,0 +1,7 @@
+@model LoaiVM
+@{ Layout="_AdminLayout"; ViewData["Title"]=Model.Id==0 ? "Thêm loại bất động sản" : "Sửa loại bất động sản"; }
+<a class="back-link" asp-action="Index">← Danh sách loại</a><h1>@ViewData["Title"]</h1>
+<form class="panel admin-form mt-4" asp-action="@(Model.Id==0?"Them":"Sua")" asp-route-id="@(Model.Id==0?(int?)null:Model.Id)" method="post" novalidate>
+<div class="form-field"><label asp-for="TenLoai"></label><input asp-for="TenLoai" class="form-control"><span asp-validation-for="TenLoai"></span></div>
+<div class="form-field"><label asp-for="MoTa"></label><textarea asp-for="MoTa" class="form-control" rows="4"></textarea><span asp-validation-for="MoTa"></span></div>
+<div class="d-flex gap-2"><button class="btn btn-primary">Lưu</button><a class="btn btn-outline-secondary" asp-action="Index">Hủy</a></div></form>

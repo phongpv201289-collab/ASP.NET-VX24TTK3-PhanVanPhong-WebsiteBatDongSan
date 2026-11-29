@@ -1,0 +1,6 @@
+@model DatMatKhauMoiVM
+@{ ViewData["Title"] = "Đặt mật khẩu mới"; }
+<section class="container page-space"><div class="panel account-panel">
+<span class="eyebrow">TÀI KHOẢN</span><h1>Đặt mật khẩu mới</h1><p class="muted">Mật khẩu có ít nhất 6 ký tự, gồm chữ và số.</p>
+<form asp-action="DatMatKhauMoi" method="post" novalidate><div class="form-field"><label asp-for="MatKhauMoi"></label><input asp-for="MatKhauMoi" class="form-control" autocomplete="new-password"><span asp-validation-for="MatKhauMoi"></span></div><div class="form-field"><label asp-for="NhapLaiMatKhau"></label><input asp-for="NhapLaiMatKhau" class="form-control" autocomplete="new-password"><span asp-validation-for="NhapLaiMatKhau"></span></div><button class="btn btn-primary w-100">Đặt lại mật khẩu</button></form>
+</div></section>

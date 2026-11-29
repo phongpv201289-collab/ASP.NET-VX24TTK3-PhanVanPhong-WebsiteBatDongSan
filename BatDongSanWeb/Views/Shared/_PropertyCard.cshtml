@@ -1,0 +1,13 @@
+@model BatDongSan
+<article class="property-card">
+<div class="property-media">
+<a asp-controller="BatDongSan" asp-action="ChiTiet" asp-route-id="@Model.Id"><img src="@(Model.AnhDaiDien ?? "/images/property-1.jpg")" alt="@Model.TieuDe" loading="lazy"></a>
+<span class="deal-pill">@(Model.LoaiGiaoDich == "Ban" ? "Bán" : "Cho thuê")</span>
+</div>
+<div class="property-body">
+<div class="property-type">@Model.Loai.TenLoai</div>
+<h3><a asp-controller="BatDongSan" asp-action="ChiTiet" asp-route-id="@Model.Id">@Model.TieuDe</a></h3>
+<div class="property-address"><partial name="_Icon" model="@("pin")" /> @Model.QuanHuyen, @Model.TinhThanh</div>
+<div class="property-specs"><span>@Model.DienTich.ToString("0.##", CultureInfo.GetCultureInfo("vi-VN")) m²</span>@if(Model.SoPhongNgu is int pn){ <span>@pn phòng ngủ</span> } @if(Model.SoPhongTam is int pt){<span>@pt phòng tắm</span>}</div>
+<div class="property-price">@Model.Gia.ToString("N0", CultureInfo.GetCultureInfo("vi-VN")) ₫</div>
+</div></article>

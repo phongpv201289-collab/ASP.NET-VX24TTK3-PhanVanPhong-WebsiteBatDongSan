@@ -1,0 +1,5 @@
+@model List<BatDongSan>
+@{ViewData["Title"] = "Danh sách yêu thích";}
+<section class="container page-space"><div class="section-heading"><div><span class="eyebrow">TÀI KHOẢN</span><h1>Danh sách yêu thích</h1><p>Các tin đã lưu và đang hiển thị công khai.</p></div><a class="btn btn-outline-primary" asp-controller="BatDongSan" asp-action="Index">Tìm bất động sản</a></div>
+@if(Model.Count==0){<div class="empty">Bạn chưa lưu bất động sản nào.</div>}
+<div class="property-grid">@foreach(var tin in Model){<div class="saved-item"><partial name="_PropertyCard" model="tin" /><button class="btn btn-outline-primary favorite is-liked" type="button" data-favorite="@tin.Id" data-url="@Url.Action("Toggle")" aria-label="Bỏ yêu thích" aria-pressed="true"><partial name="_Icon" model="@("heart")" /></button></div>}</div></section>

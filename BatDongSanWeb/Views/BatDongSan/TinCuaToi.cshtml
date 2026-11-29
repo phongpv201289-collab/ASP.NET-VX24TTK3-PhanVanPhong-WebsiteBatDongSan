@@ -1,0 +1,13 @@
+@model List<BatDongSan>
+@{ ViewData["Title"] = "Tin của tôi"; }
+<section class="container page-space">
+<div class="section-heading"><div><span class="eyebrow">TÀI KHOẢN</span><h1>Tin của tôi</h1><p>Quản lý các tin đã gửi và xem kết quả kiểm duyệt.</p></div><a class="btn btn-primary" asp-action="DangTin">＋ Đăng tin</a></div>
+@if(Model.Count == 0){<div class="empty">Bạn chưa đăng tin nào.</div>} else {
+<div class="panel table-panel"><div class="table-responsive"><table class="table app-table align-middle"><thead><tr><th scope="col">Tin đăng</th><th scope="col">Ngày đăng</th><th scope="col">Trạng thái</th><th scope="col">Thao tác</th></tr></thead><tbody>
+@foreach(var t in Model){
+<tr><td><a class="table-title" asp-action="ChiTiet" asp-route-id="@t.Id">@t.TieuDe</a><div class="muted">@t.Loai.TenLoai</div></td><td>@t.NgayDang.ToString("dd/MM/yyyy")</td>
+<td><partial name="_Status" model="t.TrangThai" />@if(t.LyDoTuChoi != null){<div class="muted mt-2">Lý do: @t.LyDoTuChoi</div>}</td>
+<td><div class="table-actions"><a class="btn btn-outline-secondary btn-sm" asp-action="Sua" asp-route-id="@t.Id">Sửa</a><form asp-action="Xoa" asp-route-id="@t.Id" method="post" data-confirm="Bạn muốn xóa tin này?"><button class="btn btn-outline-danger btn-sm">Xóa</button></form></div></td></tr>
+}</tbody></table></div></div>}
+</section>
+<partial name="_Confirm" />

@@ -1,0 +1,8 @@
+**/bin/
+**/obj/
+.vs/
+.tools/
+**/appsettings.Local.json
+**/wwwroot/uploads/batdongsan/*
+!**/wwwroot/uploads/batdongsan/.gitkeep
+artifacts/

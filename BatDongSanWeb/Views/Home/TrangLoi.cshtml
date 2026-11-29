@@ -1,0 +1,6 @@
+@{ int ma = ViewBag.Ma ?? 404; ViewData["Title"] = "Thông báo"; }
+<section class="container page-space"><div class="panel error-panel">
+<div class="eyebrow">THÔNG BÁO · @ma</div>
+<h1>@(ma switch { 403 => "Bạn không có quyền truy cập chức năng này.", 404 => "Không tìm thấy trang bạn yêu cầu.", 500 => "Đã xảy ra lỗi, vui lòng thử lại sau.", _ => "Yêu cầu không thể thực hiện." })</h1>
+<a class="btn btn-primary" asp-controller="Home" asp-action="Index">Về trang chủ</a>
+</div></section>

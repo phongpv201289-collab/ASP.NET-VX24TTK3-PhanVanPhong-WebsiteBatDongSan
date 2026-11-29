@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="vi">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@ViewData["Title"] · Quản trị Findhouses</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="~/css/site.css" asp-append-version="true">
+</head>
+<body class="admin-body">
+<partial name="_ThongBao" />
+@{
+ var current = ViewContext.RouteData.Values["controller"]?.ToString();
+ (string Controller, string Icon, string Title)[] links = [
+ ("AdminDashboard","grid","Tổng quan"), ("AdminDuyetTin","check","Duyệt tin"),
+ ("AdminQuanLyTin","home","Quản lý tin"), ("AdminLoaiBds","tag","Loại bất động sản"),
+ ("AdminNguoiDung","users","Người dùng"), ("AdminLienHe","mail","Liên hệ")];
+}
+<aside class="offcanvas-lg offcanvas-start admin-sidebar" tabindex="-1" id="adminNav" aria-label="Điều hướng quản trị">
+<div class="admin-brand"><img src="~/images/logo.svg" width="146" alt="Findhouses"><button class="btn-close btn-close-white d-lg-none" type="button" data-bs-dismiss="offcanvas" data-bs-target="#adminNav" aria-label="Đóng menu"></button></div>
+<div class="sidebar-caption">QUẢN TRỊ HỆ THỐNG</div>
+<nav class="admin-nav">
+@foreach (var link in links) {
+<a class="@(current == link.Controller ? "active" : null)" aria-current="@(current == link.Controller ? "page" : null)" asp-controller="@link.Controller" asp-action="Index"><partial name="_Icon" model="link.Icon" />@link.Title</a>
+}
+</nav>
+<a class="admin-back" asp-controller="Home" asp-action="Index">← Về trang chủ</a>
+</aside>
+<div class="admin-shell">
+<header class="admin-header"><div class="d-flex align-items-center gap-3"><button class="btn btn-outline-secondary d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#adminNav" aria-controls="adminNav" aria-label="Mở menu">☰</button><span class="fw-semibold">Quản trị</span></div>
+<div class="dropdown"><button class="btn btn-light dropdown-toggle" data-bs-toggle="dropdown" type="button">@User.Identity?.Name</button>
+<div class="dropdown-menu dropdown-menu-end"><a class="dropdown-item" asp-controller="TaiKhoan" asp-action="HoSo">Hồ sơ cá nhân</a><form asp-controller="TaiKhoan" asp-action="DangXuat" method="post"><button class="dropdown-item">Đăng xuất</button></form></div></div></header>
+<main class="admin-content">@RenderBody()</main>
+</div>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/js/thongbao.js" asp-append-version="true"></script>
+<script src="~/js/site.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts",required:false)
+</body></html>

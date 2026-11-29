@@ -1,0 +1,16 @@
+@model List<BatDongSan>
+@{ Layout="_AdminLayout"; ViewData["Title"]="Duyệt tin"; }
+<div class="section-heading"><div><span class="eyebrow">TIN ĐĂNG</span><h1>Duyệt tin</h1><p>@Model.Count tin đang chờ. Tin gửi sớm nhất đứng đầu.</p></div></div>
+@if(Model.Count==0){<div class="empty">Hiện không có tin chờ duyệt.</div>} else {
+<div class="panel table-panel"><div class="table-responsive"><table class="table app-table align-middle"><thead><tr><th scope="col">Tin đăng</th><th scope="col">Người đăng</th><th scope="col">Ngày đăng</th><th scope="col">Thao tác</th></tr></thead><tbody>
+@foreach(var t in Model){
+<tr><td><a class="table-title" asp-controller="BatDongSan" asp-action="ChiTiet" asp-route-id="@t.Id">@t.TieuDe</a><div class="muted">@t.Loai.TenLoai</div></td><td>@t.NguoiDung.HoTen</td><td>@t.NgayDang.ToString("dd/MM/yyyy")</td>
+<td><div class="table-actions"><form asp-action="Duyet" asp-route-id="@t.Id" method="post"><button class="btn btn-primary btn-sm">Duyệt</button></form><button class="btn btn-outline-danger btn-sm" type="button" data-bs-toggle="modal" data-bs-target="#rejectModal" data-action="@Url.Action("TuChoi", new{id=t.Id})">Từ chối</button></div></td></tr>}
+</tbody></table></div></div>
+<div class="modal fade" id="rejectModal" tabindex="-1" aria-labelledby="reject-title" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+<form method="post" novalidate>@Html.AntiForgeryToken()
+<div class="modal-header"><h2 class="modal-title fs-5" id="reject-title">Từ chối tin đăng</h2><button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Đóng"></button></div>
+<div class="modal-body"><label for="reject-reason">Lý do từ chối</label><textarea id="reject-reason" name="lyDo" class="form-control" rows="4" maxlength="250" required aria-describedby="reject-error"></textarea><span id="reject-error" class="field-validation-error" aria-live="polite"></span><div class="form-text">Người đăng sẽ thấy lý do này trong Tin của tôi.</div></div>
+<div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Hủy</button><button class="btn btn-danger">Từ chối tin</button></div>
+</form></div></div></div>
+}
